@@ -1,0 +1,5 @@
+.DS_Store
+/logs.sqlite
+/logs.sqlite-wal
+/logs.sqlite-shm
+/4d-log-sink

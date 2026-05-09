@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+ "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.yourcompany.4d-log-sink</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/usr/local/bin/4d-log-sink</string>
+      <string>--db</string>
+      <string>/Library/Application Support/4DLogSink/logs.sqlite</string>
+      <string>--listen</string>
+      <string>127.0.0.1:8787</string>
+      <string>--retention-days</string>
+      <string>30</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Library/Logs/4DLogSink/service.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Library/Logs/4DLogSink/service.err.log</string>
+  </dict>
+</plist>
