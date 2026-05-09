@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "Untitled API Document",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "127.0.0.1:8787/health",
+          "query": null,
+          "protocol": null,
+          "host": [
+            "127.0.0.1:8787/health"
+          ],
+          "port": null,
+          "path": null
+        },
+        "description": "",
+        "header": [],
+        "body": null,
+        "auth": null
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "followOriginalHttpMethod": false,
+        "followAuthorizationHeader": false
+      },
+      "response": []
+    },
+    {
+      "name": "Post one",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://127.0.0.1:8787/logs",
+          "query": null,
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8787",
+          "path": [
+            "logs"
+          ]
+        },
+        "description": "",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "description": null
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "disabled": false,
+          "raw": "{\n    \"ts\": \"2026-05-08T14:22:31.123-07:00\",\n    \"level\": \"error\",\n    \"source\": \"4d-server\",\n    \"category\": \"invoice.posting\",\n    \"message\": \"Failed to post invoice\",\n    \"context\": {\n      \"invoice_id\": 12345,\n      \"user\": \"lhinde\",\n      \"method\": \"PostInvoice\",\n      \"duration_ms\": 842\n    }\n  }"
+        },
+        "auth": null
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "followOriginalHttpMethod": false,
+        "followAuthorizationHeader": false
+      },
+      "response": []
+    },
+    {
+      "name": "Post Batch",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://127.0.0.1:8787/logs/batch",
+          "query": null,
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8787",
+          "path": [
+            "logs",
+            "batch"
+          ]
+        },
+        "description": "",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "description": null
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "disabled": false,
+          "raw": "{\n    \"events\": [\n      {\n        \"ts\": \"2026-05-08T14:22:31.123-07:00\",\n        \"level\": \"info\",\n        \"source\": \"4d-server\",\n        \"category\": \"startup\",\n        \"message\": \"Server started\",\n        \"context\": {}\n      }\n    ]\n  }"
+        },
+        "auth": null
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "followOriginalHttpMethod": false,
+        "followAuthorizationHeader": false
+      },
+      "response": []
+    },
+    {
+      "name": "List",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8787/logs?level=error&source=4d-server&limit=100",
+          "query": [
+            {
+              "key": "level",
+              "value": "error",
+              "disabled": false,
+              "description": null
+            },
+            {
+              "key": "source",
+              "value": "4d-server",
+              "disabled": false,
+              "description": null
+            },
+            {
+              "key": "limit",
+              "value": "100",
+              "disabled": false,
+              "description": null
+            }
+          ],
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8787",
+          "path": [
+            "logs"
+          ]
+        },
+        "description": "",
+        "header": [],
+        "body": null,
+        "auth": null
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "followOriginalHttpMethod": false,
+        "followAuthorizationHeader": false
+      },
+      "response": []
+    }
+  ]
+}
